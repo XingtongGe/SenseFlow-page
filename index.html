@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SenseFlow: Scaling Distribution Matching for Flow-based Text-to-Image Distillation</title>
+  <meta name="description" content="SenseFlow — ICLR 2026. Scaling Distribution Matching Distillation to large flow-based T2I models (SD 3.5, FLUX) with IDA, ISG, and VFM discriminator.">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <style>
+    :root {
+      --accent: #3273dc;
+    }
+    body {
+      font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+    }
+    .hero-body {
+      padding: 3rem 1.5rem 2rem;
+    }
+    .publication-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .publication-venue {
+      font-size: 1.15rem;
+      color: #555;
+      margin-top: .5rem;
+    }
+    .publication-authors {
+      font-size: 1.05rem;
+      margin-top: .6rem;
+    }
+    .publication-authors .author-block {
+      display: inline-block;
+      margin: 0 .25rem;
+    }
+    .publication-authors sup {
+      font-size: .7em;
+    }
+    .publication-links {
+      margin-top: 1rem;
+    }
+    .publication-links .button {
+      margin: .25rem;
+    }
+    .section {
+      padding: 2.5rem 1.5rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: #222;
+    }
+    .content p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+    .teaser-img {
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    }
+    .highlight-card {
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.2rem;
+      background: #f7f9fc;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1rem;
+    }
+    .highlight-card strong {
+      color: var(--accent);
+    }
+    .comparison-section .tabs ul {
+      border-bottom-color: #dbdbdb;
+    }
+    .comparison-section .tabs li.is-active a {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.is-active {
+      display: block;
+    }
+    .poster-img {
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.1);
+      cursor: pointer;
+      transition: transform .2s;
+    }
+    .poster-img:hover {
+      transform: scale(1.01);
+    }
+    .bibtex-box {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 1.2rem;
+      font-size: .9rem;
+      overflow-x: auto;
+    }
+    .bibtex-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    footer.footer {
+      padding: 2rem 1.5rem;
+    }
+    .comparison-img {
+      border-radius: 6px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    }
+    .caption {
+      font-size: .92rem;
+      color: #666;
+      margin-top: .5rem;
+      text-align: center;
+    }
+    @media (max-width: 768px) {
+      .publication-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Hero -->
+<section class="hero is-light">
+  <div class="hero-body">
+    <div class="container has-text-centered" style="max-width:960px;">
+      <h1 class="publication-title">
+        SenseFlow: Scaling Distribution Matching for Flow-based Text-to-Image Distillation
+      </h1>
+      <div class="publication-venue">
+        <span class="tag is-info is-medium" style="vertical-align:middle;">ICLR 2026</span>
+      </div>
+      <div class="publication-authors" style="margin-top:1rem;">
+        <span class="author-block"><a href="https://xingtongge.github.io" target="_blank">Xingtong Ge</a><sup>1,2</sup>,</span>
+        <span class="author-block">Xin Zhang<sup>3</sup>,</span>
+        <span class="author-block">Tongda Xu<sup>4</sup>,</span>
+        <span class="author-block">Yi Zhang<sup>3</sup>,</span>
+        <span class="author-block">Xinjie Zhang<sup>1</sup>,</span>
+        <span class="author-block">Yan Wang<sup>4</sup>,</span>
+        <span class="author-block"><a href="https://eejzhang.people.ust.hk/" target="_blank">Jun Zhang</a><sup>1</sup></span>
+      </div>
+      <div style="font-size:.92rem; color:#666; margin-top:.5rem;">
+        <sup>1</sup>HKUST &nbsp;
+        <sup>2</sup>SenseTime Research &nbsp;
+        <sup>3</sup>Vivix AI &nbsp;
+        <sup>4</sup>Tsinghua AIR
+      </div>
+      <div class="publication-links">
+        <a class="button is-rounded is-dark" href="https://arxiv.org/abs/2506.00523" target="_blank">
+          <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span>
+        </a>
+        <a class="button is-rounded is-dark" href="https://github.com/XingtongGe/SenseFlow" target="_blank">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+        </a>
+        <a class="button is-rounded is-dark" href="https://huggingface.co/domiso/SenseFlow" target="_blank">
+          <span class="icon">&#129303;</span><span>Models</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Teaser -->
+<section class="section" style="padding-top:2rem; padding-bottom:1.5rem;">
+  <div class="container" style="max-width:960px;">
+    <figure class="image">
+      <img class="teaser-img" src="static/images/Fig1_final.jpg"
+           alt="1024x1024 examples of our 4-step generator distilled on FLUX.1 dev">
+    </figure>
+    <p class="caption">1024 &times; 1024 samples from our <strong>4-step</strong> generator distilled on FLUX.1 dev.</p>
+  </div>
+</section>
+
+<!-- Abstract -->
+<section class="section">
+  <div class="container" style="max-width:800px;">
+    <h2 class="section-title">Abstract</h2>
+    <div class="content">
+      <p>
+        Distribution Matching Distillation (DMD) has been successfully applied to text-to-image diffusion models such as Stable Diffusion 1.5. However, vanilla DMD suffers from convergence difficulties on large-scale flow-based text-to-image models, such as SD 3.5 and FLUX. In this paper, we first analyze the issues when applying vanilla DMD on large-scale models. Then, to overcome the scalability challenge, we propose <strong>Implicit Distribution Alignment (IDA)</strong> to regularize the distance between the generator and fake distribution. Furthermore, we propose <strong>Intra-Segment Guidance (ISG)</strong> to relocate the timestep importance distribution from the teacher model. With IDA alone, DMD converges for SD 3.5; employing both IDA and ISG, DMD converges for SD 3.5 and FLUX.1 dev. Along with other improvements such as scaled-up discriminator models, our final model, dubbed <strong>SenseFlow</strong>, achieves superior performance in distillation for both diffusion-based (SDXL) and flow-matching models (SD 3.5 Large and FLUX).
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Key Highlights -->
+<section class="section" style="background:#fafbfd;">
+  <div class="container" style="max-width:800px;">
+    <h2 class="section-title">Key Contributions</h2>
+
+    <div class="highlight-card">
+      <strong>Implicit Distribution Alignment (IDA)</strong>
+      <p style="margin-top:.3rem;">
+        Softly aligns fake-model parameters toward the generator so that the fake distribution stays close to the generator distribution. This eliminates the training oscillation and divergence that plague vanilla DMD on 8B–12B scale models, enabling stable convergence even with efficient TTUR schedules.
+      </p>
+    </div>
+
+    <div class="highlight-card">
+      <strong>Intra-Segment Guidance (ISG)</strong>
+      <p style="margin-top:.3rem;">
+        Samples intermediate timesteps within each coarse segment, lets the teacher denoise there, then has the generator match that local trajectory. This compresses the teacher's fine-grained denoising behavior into a few anchor steps, resulting in faster early convergence and a higher final quality ceiling.
+      </p>
+    </div>
+
+    <div class="highlight-card">
+      <strong>Vision Foundation Model (VFM) Discriminator</strong>
+      <p style="margin-top:.3rem;">
+        Uses frozen VFM features (CLIP, DINOv2) with lightweight trainable heads and timestep-aware adversarial weighting to inject stronger semantic and aesthetic supervision. This brings consistent gains on human-preference metrics (HPSv2, PickScore, ImageReward) across all three teacher backbones.
+      </p>
+    </div>
+
+    <div class="content" style="margin-top:1.5rem;">
+      <p>
+        Together, these three components let SenseFlow achieve <strong>strong 4-step generation</strong> across SDXL, SD 3.5 Large, and FLUX.1 dev, often matching or surpassing the teacher on human-preference metrics while being <strong>>20&times; faster</strong>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Visual Comparisons -->
+<section class="section comparison-section">
+  <div class="container" style="max-width:960px;">
+    <h2 class="section-title">Visual Comparisons (4-Step Generation)</h2>
+
+    <div class="tabs is-centered is-boxed" id="comp-tabs">
+      <ul>
+        <li class="is-active" data-tab="flux"><a>FLUX</a></li>
+        <li data-tab="sd35"><a>SD 3.5 Large</a></li>
+        <li data-tab="sdxl"><a>SDXL</a></li>
+      </ul>
+    </div>
+
+    <div id="tab-flux" class="tab-content is-active">
+      <figure class="image">
+        <img class="comparison-img" src="static/images/flux_cases.jpg" alt="FLUX comparison">
+      </figure>
+      <p class="caption">4-step generation comparison on FLUX.1 dev. SenseFlow-FLUX produces richer details, better text rendering, and more coherent compositions.</p>
+    </div>
+
+    <div id="tab-sd35" class="tab-content">
+      <figure class="image">
+        <img class="comparison-img" src="static/images/sd35_cases.jpg" alt="SD 3.5 Large comparison">
+      </figure>
+      <p class="caption">Comparison on SD 3.5 Large. SenseFlow-SD3.5 shows superior fine-grained detail and prompt adherence at both 2-step and 4-step settings.</p>
+    </div>
+
+    <div id="tab-sdxl" class="tab-content">
+      <figure class="image">
+        <img class="comparison-img" src="static/images/sdxl_cases.jpg" alt="SDXL comparison">
+      </figure>
+      <p class="caption">Comparison on SDXL. SenseFlow-SDXL delivers stronger visual quality and structure against LCM, DMD2, Hyper-SDXL, and other baselines.</p>
+    </div>
+
+    <!-- 1-Step Generation -->
+    <div style="margin-top:2rem;">
+      <h3 class="subtitle is-5" style="text-align:center;">1-Step Generation</h3>
+      <figure class="image">
+        <img class="comparison-img" src="static/images/1_step_cases.jpg" alt="1-step generation results">
+      </figure>
+      <p class="caption">1024 &times; 1024 samples from SenseFlow with only <strong>1 sampling step</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Poster -->
+<section class="section" style="background:#fafbfd;">
+  <div class="container" style="max-width:960px;">
+    <h2 class="section-title has-text-centered">Poster</h2>
+    <figure class="image">
+      <a href="static/images/poster.jpg" target="_blank">
+        <img class="poster-img" src="static/images/poster.jpg" alt="SenseFlow ICLR 2026 Poster">
+      </a>
+    </figure>
+    <p class="caption">Click to view full resolution.</p>
+  </div>
+</section>
+
+<!-- BibTeX -->
+<section class="section">
+  <div class="container" style="max-width:800px;">
+    <h2 class="section-title">BibTeX</h2>
+    <div class="bibtex-box">
+<pre>@article{ge2025senseflow,
+  title={SenseFlow: Scaling Distribution Matching for Flow-based Text-to-Image Distillation},
+  author={Ge, Xingtong and Zhang, Xin and Xu, Tongda and Zhang, Yi and Zhang, Xinjie and Wang, Yan and Zhang, Jun},
+  journal={arXiv preprint arXiv:2506.00523},
+  year={2025}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" style="background:#f5f5f5;">
+  <div class="container has-text-centered">
+    <p style="font-size:.9rem; color:#888;">
+      This page template is adapted from <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> and <a href="https://nerfies.github.io" target="_blank">Nerfies</a>.
+    </p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('#comp-tabs li').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#comp-tabs li').forEach(t => t.classList.remove('is-active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('is-active');
+  });
+});
+</script>
+
+</body>
+</html>
